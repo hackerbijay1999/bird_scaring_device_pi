@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bird Sound Professional Dashboard</title>
+<style>
+body{font-family:Arial;margin:20px;background:#f5f7fb}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:20px}
+button,a{padding:6px 10px;text-decoration:none;border-radius:6px}
+.file-row{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>🐦 Bird Sound Professional Dashboard</h2>
+<p><strong>Current Playing:</strong> {{current_playing}}</p>
+</div>
+
+<div class="card">
+<form action="/upload" method="post" enctype="multipart/form-data">
+<input type="file" name="file">
+<button type="submit">Upload</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Settings</h3>
+<form action="/settings" method="post">
+Volume:<br>
+<input type="range" name="volume" min="0" max="100" value="{{volume}}"><br><br>
+
+Mode:<br>
+<select name="mode">
+<option value="random" {% if mode=="random" %}selected{% endif %}>Random</option>
+<option value="sequential" {% if mode=="sequential" %}selected{% endif %}>Sequential</option>
+</select><br><br>
+
+Delay:<br>
+<input type="number" name="delay" value="{{delay}}">
+<select name="unit">
+<option value="sec" {% if unit=="sec" %}selected{% endif %}>Seconds</option>
+<option value="min" {% if unit=="min" %}selected{% endif %}>Minutes</option>
+</select><br><br>
+
+<button type="submit">Save Settings</button>
+</form>
+</div>
+
+<div class="card">
+<h3>Audio Files</h3>
+{% for f,size in files %}
+<div class="file-row">
+<span>{{f}} ({{size}} KB)</span>
+<span>
+<a href="/play/{{f}}">▶ Play</a>
+<a href="/delete/{{f}}">❌ Delete</a>
+</span>
+</div>
+{% endfor %}
+</div>
+
+</body>
+</html>
