@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f7fb;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📊 Device Status</h2>
+
+<a href="/">⬅ Dashboard</a>
+
+<hr>
+
+<p>
+<b>Connected:</b>
+{{status.connected}}
+</p>
+
+<p>
+<b>SSID:</b>
+{{status.ssid}}
+</p>
+
+<p>
+<b>IP Address:</b>
+{{status.ip}}
+</p>
+
+</div>
+
+</body>
+</html>
